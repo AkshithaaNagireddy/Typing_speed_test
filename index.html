@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TypeSwift - Typing Speed Test</title>
+  
+  <!-- Google Fonts & Font Awesome Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Ambient Glowing Blobs for Glassmorphism -->
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <main class="wrapper">
+    <div class="glass-container">
+      
+      <!-- Header -->
+      <header class="app-header">
+        <div class="brand">
+          <i class="fa-solid fa-keyboard"></i>
+          <h1>Type<span>Swift</span></h1>
+        </div>
+        <p class="subtitle">Look at the paragraph above and type in the box below</p>
+      </header>
+
+      <!-- Live Stats Dashboard -->
+      <section class="stats-panel">
+        <div class="stat-card glass">
+          <i class="fa-solid fa-stopwatch icon"></i>
+          <div class="stat-info">
+            <span class="stat-label">Time Left</span>
+            <h3 class="stat-value" id="timeLeft">60s</h3>
+          </div>
+        </div>
+
+        <div class="stat-card glass">
+          <i class="fa-solid fa-bolt icon"></i>
+          <div class="stat-info">
+            <span class="stat-label">WPM</span>
+            <h3 class="stat-value" id="wpm">0</h3>
+          </div>
+        </div>
+
+        <div class="stat-card glass">
+          <i class="fa-solid fa-bullseye icon"></i>
+          <div class="stat-info">
+            <span class="stat-label">Accuracy</span>
+            <h3 class="stat-value" id="accuracy">100%</h3>
+          </div>
+        </div>
+
+        <div class="stat-card glass">
+          <i class="fa-solid fa-triangle-exclamation icon"></i>
+          <div class="stat-info">
+            <span class="stat-label">Mistakes</span>
+            <h3 class="stat-value" id="mistakes">0</h3>
+          </div>
+        </div>
+      </section>
+
+      <!-- Two-Box Typing Container -->
+      <section class="boxes-container">
+        <!-- Top Box: Reference Paragraph -->
+        <div class="box-wrapper">
+          <span class="box-label"><i class="fa-solid fa-eye"></i> Reference Paragraph</span>
+          <div class="display-box glass" id="displayBox">
+            <p id="paragraph"></p>
+          </div>
+        </div>
+
+        <!-- Bottom Box: Active Typing Input Area -->
+        <div class="box-wrapper">
+          <span class="box-label"><i class="fa-solid fa-pen-nib"></i> Type Here</span>
+          <textarea 
+            class="input-box glass" 
+            id="inputBox" 
+            placeholder="Start typing here to begin the test..."
+            autocomplete="off" 
+            autocorrect="off" 
+            autocapitalize="off" 
+            spellcheck="false"
+          ></textarea>
+        </div>
+      </section>
+
+      <!-- Action Controls -->
+      <footer class="action-footer">
+        <div class="time-options">
+          <span class="time-label">Duration:</span>
+          <button class="time-btn active" data-time="30">30s</button>
+          <button class="time-btn" data-time="60">60s</button>
+          <button class="time-btn" data-time="120">120s</button>
+        </div>
+        <button class="try-again-btn glass" id="tryAgainBtn">
+          <i class="fa-solid fa-rotate-right"></i> Restart Test
+        </button>
+      </footer>
+
+    </div>
+  </main>
+
+  <!-- Result Modal -->
+  <div class="modal-overlay" id="resultModal">
+    <div class="result-card glass">
+      <div class="modal-header">
+        <div class="badge-icon"><i class="fa-solid fa-trophy"></i></div>
+        <h2>Test Completed!</h2>
+      </div>
+
+      <div class="modal-body">
+        <div class="result-stat">
+          <span class="label">Speed</span>
+          <span class="val" id="resultWpm">0 WPM</span>
+        </div>
+        <div class="result-stat">
+          <span class="label">Accuracy</span>
+          <span class="val" id="resultAcc">100%</span>
+        </div>
+        <div class="result-stat">
+          <span class="label">Total Characters</span>
+          <span class="val" id="resultCpm">0 CPM</span>
+        </div>
+        <div class="result-stat">
+          <span class="label">Total Mistakes</span>
+          <span class="val" id="resultMistakes">0</span>
+        </div>
+      </div>
+
+      <button class="modal-btn" id="modalCloseBtn">
+        <i class="fa-solid fa-arrow-rotate-right"></i> Try Again
+      </button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
